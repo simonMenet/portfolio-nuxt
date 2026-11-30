@@ -41,7 +41,7 @@ const statusLabel: Record<string, string> = {
   available: 'Disponible',
   reserved: 'Réservée',
   private_collection: 'Collection privée',
-  sold: 'Sold',
+  sold: 'Vendu',
 }
 
 const formattedPrice = computed(() => {
@@ -89,6 +89,7 @@ const formattedPrice = computed(() => {
           :key="`${slide.label}-${index}`"
           type="button"
           class="overflow-hidden"
+          :disabled="artwork.status === 'sold'"
           :aria-label="`Afficher ${slide.label}`"
           :aria-pressed="activeSlide === index"
           :style="{
