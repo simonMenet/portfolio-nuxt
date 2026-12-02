@@ -2,27 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('/fonts/Fontspring-DEMO-proximanova-regular.otf') format('opentype');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('/fonts/Fontspring-DEMO-proximanova-light.otf') format('opentype');
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-}
-
 body {
   margin: 0;
   background: #F7F7F6;
   color: #222222;
-  font-family: 'Proxima Nova', sans-serif;
+  font-family: sans-serif;
   font-weight: 400;
 }
 
@@ -41,9 +25,8 @@ button {
   cursor: pointer;
 }
 
-/* Les éléments qui avaient la classe .mono utilisent maintenant Proxima Nova. */
 .mono {
-  font-family: 'Proxima Nova', sans-serif;
+  font-family: sans-serif;
 }
 
 .display {
@@ -52,7 +35,7 @@ button {
 }
 
 header nav.mono {
-  font-family: 'Proxima Nova', sans-serif;
+  font-family: sans-serif;
   font-size: 16px;
   font-weight: 300;
 }

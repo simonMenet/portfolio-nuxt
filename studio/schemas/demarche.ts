@@ -19,7 +19,7 @@ export default defineType({
       type: 'text',
       rows: 6,
       description: 'Séparez les paragraphes par une ligne vide.',
-      initialValue: 'Artiste peintre, formé·e aux Beaux-Arts de Paris.\nL’atelier est situé à COISE.',
+      initialValue: "Simon Menet, 47 ans, dessinateur et peintre passionné depuis son enfance, diplômé de l'École Nationale des Arts Appliqués & Image à Chambéry, a exploré ses talents artistiques sous de multiples facettes tout au long de sa vie: du dessin inspiré du monde de la bande dessinée à la création de costumes en travaillant le métal et le cuir, en passant par l'illustration classique puis digitale. Après une carrière dans l'industrie puis dans l'informatique, bricoleur, grimpeur, artiste martial, père,... il arrive à présent à une période de sa vie où il se consacre à explorer ses talents de peintre avec un enthousiasme d'enfant, couplé à une inspiration mature et sensible.\n\nSon médium favori est l'acrylique sur toile. Son style mêle harmonieusement dessin figuratif et ambiance abstraite avec des jeux captivants de couleurs et de textures.",
     }),
   ],
   preview: {

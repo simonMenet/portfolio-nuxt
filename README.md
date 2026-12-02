@@ -1,6 +1,6 @@
 # Portfolio Nuxt — Simon MENET
 
-Application Nuxt 3 / Vue 3 / TypeScript. Les huit œuvres de démonstration utilisent des images SVG locales; le formulaire de contact est une démonstration locale et n’envoie pas de message.
+Application Nuxt 3 / Vue 3 / TypeScript. Les huit œuvres de démonstration utilisent des images SVG locales; le formulaire de contact envoie un e-mail via Resend si `NUXT_RESEND_API_KEY` est définie.
 
 ## Démarrage
 

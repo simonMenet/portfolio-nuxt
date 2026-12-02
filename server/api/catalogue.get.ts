@@ -1,4 +1,4 @@
-const artworksQuery = `*[_type == "artwork"] | order(year desc){
+const artworksQuery = `*[_type == "artwork"] | order(coalesce(order, 9999) asc, year desc){
   "id": coalesce(slug.current, _id),
   title,
   "seriesId": series->slug.current,
@@ -16,7 +16,7 @@ const artworksQuery = `*[_type == "artwork"] | order(year desc){
   status
 }`
 
-const seriesQuery = `*[_type == "series"] | order(year desc){
+const seriesQuery = `*[_type == "series"] | order(coalesce(order, 9999) asc, year desc){
   "id": coalesce(slug.current, _id),
   title,
   year,
@@ -26,6 +26,11 @@ const seriesQuery = `*[_type == "series"] | order(year desc){
 
 const homepageQuery = `*[_type == "homepage"][0]{
   "heroImage": heroImage.asset->url
+}`
+
+const demarcheQuery = `{
+  "manifesto": *[_type == "demarche"][0].manifesto,
+  "biography": *[_type == "demarche"][0].biography
 }`
 
 // Proxy serveur vers Sanity : le navigateur appelle uniquement ce même domaine,
@@ -39,7 +44,9 @@ export default defineEventHandler(async (event) => {
         ? seriesQuery
         : type === 'homepage'
           ? homepageQuery
-          : null
+          : type === 'demarche'
+            ? demarcheQuery
+            : null
 
   if (!query) {
     throw createError({

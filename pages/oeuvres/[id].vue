@@ -37,6 +37,8 @@ watch(() => slides.value.length, length => {
   if (activeSlide.value >= length) activeSlide.value = 0
 })
 
+const isAvailable = computed(() => a.value?.status === 'available')
+
 const statusLabel: Record<string, string> = {
   available: 'Disponible',
   reserved: 'Réservée',
@@ -52,6 +54,24 @@ const formattedPrice = computed(() => {
         currency: 'EUR',
       }).format(price)
     : null
+})
+
+const seoTitle = computed(() =>
+  a.value ? `${a.value.title.trim()} — Simon MENET` : 'Œuvre — Simon MENET',
+)
+
+const seoDescription = computed(() => {
+  if (!a.value) return 'Peinture de Simon MENET.'
+  const details = [a.value.technique, a.value.dimensions, a.value.year].filter(Boolean).join(', ')
+  return `${a.value.title.trim()}, peinture de Simon MENET${details ? ` — ${details}` : ''}.`
+})
+
+useSeoMeta({
+  title: () => seoTitle.value,
+  description: () => seoDescription.value,
+  ogTitle: () => seoTitle.value,
+  ogDescription: () => seoDescription.value,
+  ogImage: () => a.value?.images?.vue_principale,
 })
 </script>
 
@@ -89,7 +109,6 @@ const formattedPrice = computed(() => {
           :key="`${slide.label}-${index}`"
           type="button"
           class="overflow-hidden"
-          :disabled="artwork.status === 'sold'"
           :aria-label="`Afficher ${slide.label}`"
           :aria-pressed="activeSlide === index"
           :style="{
@@ -130,18 +149,27 @@ const formattedPrice = computed(() => {
       <h1 class="my-4 text-[2rem] leading-tight">{{ a.title }}</h1>
 
       <p class="border-t-[3px] border-white py-4">
-        {{ a.year }} · {{ a.technique }} · {{ a.dimensions }}
+        {{ [a.year, a.technique, a.dimensions].filter(Boolean).join(' · ') }}
       </p>
 
       <p v-if="formattedPrice" class="mb-3">{{ formattedPrice }}</p>
       <p>{{ statusLabel[a.status] || a.status }}</p>
 
       <NuxtLink
+        v-if="isAvailable"
         :to="`/contact?ref=${a.id}`"
         class="mt-6 inline-block border-[3px] border-white p-4 text-xs transition-colors duration-200 hover:border-[#222222]"
       >
         Demande d’acquisition ↗
       </NuxtLink>
+      <button
+        v-else
+        type="button"
+        disabled
+        class="mt-6 inline-block cursor-not-allowed border-[3px] border-white p-4 text-xs opacity-50"
+      >
+        Demande d’acquisition
+      </button>
     </aside>
   </main>
 

@@ -13,7 +13,7 @@ export interface Artwork {
     vue_detail_2?: string
     vue_detail_3?: string
   }
-  status: 'available' | 'reserved' | 'private_collection'
+  status: 'available' | 'reserved' | 'private_collection' | 'sold'
 }
 
 export interface Series {
