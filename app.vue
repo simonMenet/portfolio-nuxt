@@ -3,7 +3,7 @@ const menuOpen = ref(false)
 
 const links = [
   { to: '/oeuvres', label: 'Œuvres' },
-  { to: '/demarche', label: 'Démarche' },
+  { to: '/demarche', label: 'À propos' },
   { to: '/contact', label: 'Contact' },
 ]
 

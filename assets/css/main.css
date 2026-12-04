@@ -39,6 +39,9 @@ h2 {
 
 .site-nav a {
   color: var(--ink-soft);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   transition: color 180ms ease;
 }
 
@@ -114,6 +117,91 @@ h2 {
 .hanging .caption {
   min-height: 3.6rem;
   padding-top: 0.75rem;
+}
+
+/* Accueil : une phrase à gauche, un gros plan de toile à droite. */
+.home {
+  display: grid;
+  grid-template-rows: minmax(22rem, 55svh) auto;
+}
+
+/* Mobile : l'image passe au-dessus du texte. */
+.home-detail {
+  order: -1;
+}
+
+.home-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2.5rem 1.25rem;
+}
+
+.home-text h1 {
+  max-width: 34ch;
+  font-size: clamp(1.35rem, 3.4vw, 2.1rem);
+  line-height: 1.3;
+}
+
+/* Chaque vers sur sa ligne ; le premier, l'ouverture, est mis à distance du reste. */
+.home-text h1 span {
+  display: block;
+}
+
+.home-text h1 span:first-child {
+  margin-bottom: 0.9em;
+}
+
+.home-detail {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--wall);
+}
+
+/* Taille de l'image dans son cadre (100 % = plein cadre). La marge se répartit de chaque côté. */
+.home-detail {
+  --size: 100%;
+}
+
+.home-detail img {
+  position: absolute;
+  inset: calc((100% - var(--size)) / 2);
+  width: var(--size);
+  height: var(--size);
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 2500ms ease-in-out;
+}
+
+/* Zoom sur l'œil : le point (--fx, --fy) est amené au centre du cadre puis agrandi. */
+.home-detail img.is-zoomed {
+  --zoom: 2.8;
+  object-position: var(--fx) var(--fy);
+  transform-origin: var(--fx) var(--fy);
+  transform: translate(calc(50% - var(--fx)), calc(50% - var(--fy))) scale(var(--zoom));
+}
+
+.home-detail img.is-active {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .home {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: none;
+    min-height: calc(100svh - var(--header) - var(--footer));
+  }
+
+  .home-detail {
+    order: 0;
+  }
+
+  .home-text {
+    padding: 3rem 4rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
