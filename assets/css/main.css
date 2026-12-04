@@ -2,52 +2,122 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --wall: #dfdedc;
+  --plaster: #f7f7f6;
+  --ink: #222222;
+  --ink-soft: #5c5a56;
+  --water: #0f4a58;
+  --header: 5rem;
+  --footer: 3.5rem;
+}
+
 body {
   margin: 0;
-  background: #F7F7F6;
-  color: #222222;
-  font-family: sans-serif;
-  font-weight: 400;
+  background: var(--plaster);
+  color: var(--ink);
+  font-family: 'Figtree Variable', Arial, sans-serif;
 }
 
 main {
-  background: #DFDEDC;
+  flex: 1;
+  background: var(--wall);
 }
 
-button,
-input,
-textarea,
-select {
-  font-family: inherit;
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
-button {
-  cursor: pointer;
+:focus-visible {
+  outline: 2px solid var(--water);
+  outline-offset: 4px;
 }
 
-.mono {
-  font-family: sans-serif;
-}
-
-.display {
-  text-transform: uppercase;
-  letter-spacing: -0.05em;
-}
-
-header nav.mono {
-  font-family: sans-serif;
-  font-size: 16px;
-  font-weight: 300;
-}
-
-header nav a {
-  color: #969490;
-  text-decoration: none;
+.site-nav a {
+  color: var(--ink-soft);
   transition: color 180ms ease;
 }
 
-header nav a:hover,
-header nav a:focus-visible,
-header nav a.router-link-active {
-  color: #222222;
+.site-nav a:hover,
+.site-nav a.router-link-active {
+  color: var(--ink);
+}
+
+.site-nav a.router-link-active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.action {
+  display: inline-block;
+  background: var(--water);
+  color: #ffffff;
+  padding: 0.85rem 1.4rem;
+  transition: background-color 180ms ease;
+}
+
+.action:hover {
+  background: var(--ink);
+}
+
+.action:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ink-soft);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  border: 1px solid #8a8883;
+  background: var(--plaster);
+  padding: 0.75rem;
+}
+
+/* Mur d’accrochage : 1 cm de toile = --cm à l’écran. */
+.hanging {
+  --cm: 0.42svh;
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  overflow-x: auto;
+  padding: 1.5rem 1.25rem 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+}
+
+@media (min-width: 768px) {
+  .hanging {
+    --cm: 0.5svh;
+    padding-inline: 4rem;
+  }
+}
+
+.hanging li {
+  flex: none;
+  width: calc(var(--cm) * var(--w));
+}
+
+.hanging img {
+  width: 100%;
+  height: calc(var(--cm) * var(--h));
+  object-fit: cover;
+}
+
+.hanging .caption {
+  min-height: 3.6rem;
+  padding-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

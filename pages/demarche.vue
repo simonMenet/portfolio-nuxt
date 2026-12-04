@@ -5,6 +5,10 @@ const { data: demarche } = await useFetch<{ manifesto?: string | null, biography
   '/api/catalogue?type=demarche',
 )
 
+const { data: homepage } = await useFetch<{ heroImage?: string }>(
+  '/api/catalogue?type=homepage',
+)
+
 function paragraphs(text: string) {
   return text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
 }
@@ -19,17 +23,24 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="p-8 md:p-20">
-    <div class="grid gap-10 py-12 md:grid-cols-2">
-      <p class="mono text-xs">MANIFESTE</p>
+  <main class="px-5 py-12 md:px-16 md:py-16">
+    <h1 class="text-3xl md:text-5xl">Démarche</h1>
 
-      <div class="max-w-xl space-y-6 text-lg">
-        <p v-for="(p, i) in manifesto" :key="`m-${i}`">{{ p }}</p>
+    <div class="mt-8 max-w-[34ch] space-y-5 text-2xl leading-snug md:max-w-[44ch] md:text-3xl md:leading-snug">
+      <p v-for="(p, i) in manifesto" :key="`m-${i}`">{{ p }}</p>
+    </div>
 
-        <h2 class="display text-3xl">Simon MENET</h2>
-
+    <section class="mt-16 grid items-start gap-8 md:mt-24 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-14">
+      <img
+        v-if="homepage?.heroImage"
+        :src="sizedImage(homepage.heroImage, 720)"
+        alt="Portrait de Simon MENET"
+        class="w-full max-w-sm"
+      >
+      <div class="max-w-[62ch] space-y-5 text-lg leading-relaxed">
+        <h2 class="text-3xl">Simon MENET</h2>
         <p v-for="(p, i) in biography" :key="`b-${i}`">{{ p }}</p>
       </div>
-    </div>
+    </section>
   </main>
 </template>

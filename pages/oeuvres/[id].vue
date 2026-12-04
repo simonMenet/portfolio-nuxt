@@ -39,21 +39,27 @@ watch(() => slides.value.length, length => {
 
 const isAvailable = computed(() => a.value?.status === 'available')
 
-const statusLabel: Record<string, string> = {
-  available: 'Disponible',
-  reserved: 'Réservée',
-  private_collection: 'Collection privée',
-  sold: 'Vendu',
-}
-
 const formattedPrice = computed(() => {
   const price = a.value?.price
   return price !== undefined && price !== null
     ? new Intl.NumberFormat('fr-FR', {
         style: 'currency',
         currency: 'EUR',
+        maximumFractionDigits: Number.isInteger(price) ? 0 : 2,
       }).format(price)
     : null
+})
+
+const details = computed(() => {
+  const x = a.value
+  if (!x) return []
+  return [
+    ['Année', x.year],
+    ['Technique', x.technique],
+    ['Dimensions', formatDimensions(x.dimensions)],
+    ['Prix', formattedPrice.value],
+    ['Statut', statusLabels[x.status] ?? x.status],
+  ].filter(([, value]) => value) as [string, string | number][]
 })
 
 const seoTitle = computed(() =>
@@ -78,7 +84,7 @@ useSeoMeta({
 <template>
   <main
     v-if="a"
-    class="grid min-h-0 grid-cols-1 gap-6 p-5 md:h-[calc(100dvh-5.5rem)] md:grid-cols-2 md:gap-10 md:overflow-hidden md:p-10"
+    class="grid min-h-0 grid-cols-1 gap-8 p-5 md:h-[calc(100svh-var(--header)-var(--footer))] md:flex-none md:grid-cols-[3fr_2fr] md:gap-14 md:overflow-hidden md:px-16 md:py-8"
   >
     <section
       v-if="slides.length"
@@ -94,84 +100,53 @@ useSeoMeta({
         :aria-label="`Image ${activeSlide + 1} sur ${slides.length} : ${slides[activeSlide]?.label}`"
       >
         <img
-          :src="slides[activeSlide]?.src"
+          :src="sizedImage(slides[activeSlide]?.src, 1600)"
           :alt="`${a.title} — ${slides[activeSlide]?.label}`"
           class="max-h-full max-w-full object-contain"
         >
       </div>
 
-      <div
-        v-if="slides.length > 1"
-        class="mt-3 flex shrink-0 flex-wrap items-center justify-center gap-2"
-      >
+      <div v-if="slides.length > 1" class="mt-4 flex shrink-0 flex-wrap justify-center gap-3">
         <button
           v-for="(slide, index) in slides"
           :key="`${slide.label}-${index}`"
           type="button"
-          class="overflow-hidden"
           :aria-label="`Afficher ${slide.label}`"
           :aria-pressed="activeSlide === index"
-          :style="{
-            border: activeSlide === index
-              ? '2px solid #222222'
-              : '2px solid transparent',
-          }"
+          class="border-2 p-0.5"
+          :class="activeSlide === index ? 'border-[var(--water)]' : 'border-transparent'"
           @click="activeSlide = index"
         >
-          <img :src="slide.src" alt="" class="h-14 w-14 object-cover">
+          <img :src="sizedImage(slide.src, 160)" alt="" class="h-14 w-14 object-cover">
         </button>
       </div>
     </section>
 
-    <aside class="min-w-0 md:overflow-y-auto">
-      <button
-        type="button"
-        class="mb-4 inline-flex items-center gap-2 text-xs text-[#222222] transition-colors duration-200 hover:text-[#969490] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4"
-        @click="goBack"
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 16 16"
-          class="h-4 w-4 shrink-0"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        >
-          <path
-            d="M10.5 3.5 6 8l4.5 4.5M6.25 8h7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <span class="inline-flex items-center leading-none">Retour</span>
+    <aside class="flex min-w-0 flex-col items-start md:justify-center md:overflow-y-auto md:p-1">
+      <button type="button" class="mb-8 underline underline-offset-4 hover:text-[var(--water)]" @click="goBack">
+        Retour
       </button>
 
-      <h1 class="my-4 text-[2rem] leading-tight">{{ a.title }}</h1>
+      <h1 class="text-4xl md:text-5xl">{{ a.title }}</h1>
 
-      <p class="border-t-[3px] border-white py-4">
-        {{ [a.year, a.technique, a.dimensions].filter(Boolean).join(' · ') }}
-      </p>
+      <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2">
+        <template v-for="[label, value] in details" :key="label">
+          <dt class="text-[var(--ink-soft)]">{{ label }}</dt>
+          <dd>{{ value }}</dd>
+        </template>
+      </dl>
 
-      <p v-if="formattedPrice" class="mb-3">{{ formattedPrice }}</p>
-      <p>{{ statusLabel[a.status] || a.status }}</p>
-
-      <NuxtLink
-        v-if="isAvailable"
-        :to="`/contact?ref=${a.id}`"
-        class="mt-6 inline-block border-[3px] border-white p-4 text-xs transition-colors duration-200 hover:border-[#222222]"
-      >
-        Demande d’acquisition ↗
+      <NuxtLink v-if="isAvailable" :to="`/contact?ref=${a.id}`" class="action mt-10">
+        Demande d’acquisition
       </NuxtLink>
-      <button
-        v-else
-        type="button"
-        disabled
-        class="mt-6 inline-block cursor-not-allowed border-[3px] border-white p-4 text-xs opacity-50"
-      >
+      <button v-else type="button" disabled class="action mt-10">
         Demande d’acquisition
       </button>
     </aside>
   </main>
 
-  <p v-else class="p-20">Œuvre introuvable</p>
+  <main v-else class="px-5 py-16 md:px-16">
+    <h1 class="text-3xl">Œuvre introuvable</h1>
+    <NuxtLink to="/oeuvres" class="action mt-8">Voir les œuvres</NuxtLink>
+  </main>
 </template>
